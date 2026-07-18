@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank Lee — Visual Artist | New York</title>
+<style>
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ===== CSS Reset ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font:inherit;border:none;background:none}
+input,textarea{font:inherit}
+
+/* ===== Variables ===== */
+:root{
+  --charcoal:#2B2B2B;
+  --cream:#E8D5B7;
+  --rust:#C44536;
+  --light-bg:#F5F0E8;
+  --white:#FFFFFF;
+  --gray-100:#F0EDE8;
+  --gray-200:#D9D4CC;
+  --gray-400:#8A857E;
+  --gray-600:#5A5652;
+  --font-serif:'Playfair Display',Georgia,serif;
+  --font-sans:'Inter',-apple-system,sans-serif;
+  --max-w:1200px;
+  --nav-h:72px;
+  --transition:0.3s cubic-bezier(.4,0,.2,1)
+}
+
+/* ===== Base ===== */
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.7;
+  color:var(--charcoal);
+  background:var(--light-bg);
+  -webkit-font-smoothing:antialiased
+}
+h1,h2,h3,h4{
+  font-family:var(--font-serif);
+  font-weight:600;
+  line-height:1.2
+}
+h2{
+  font-size:clamp(1.75rem,4vw,2.75rem);
+  margin-bottom:0.5em
+}
+h3{font-size:clamp(1.2rem,2.5vw,1.6rem)}
+p{color:var(--gray-600)}
+.section{padding:clamp(3rem,8vw,6rem) 1.5rem}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+.section-label{
+  font-family:var(--font-sans);
+  font-size:.75rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gray-400);
+  margin-bottom:.75rem;
+  font-weight:500
+}
+
+/* ===== Header / Nav ===== */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:var(--charcoal);color:var(--white);
+  height:var(--nav-h)
+}
+nav{
+  max-width:var(--max-w);margin:0 auto;padding:0 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%
+}
+.nav-logo{
+  font-family:var(--font-serif);
+  font-size:1.35rem;font-weight:700;
+  letter-spacing:-0.5px
+}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  font-weight:400;position:relative;
+  transition:color var(--transition)
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--cream);
+  transition:width var(--transition)
+}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-toggle span{
+  display:block;width:24px;height:2px;background:var(--white);
+  transition:var(--transition)
+}
+.nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:fixed;top:var(--nav-h);left:0;width:100%;
+    background:var(--charcoal);flex-direction:column;
+    align-items:center;padding:2rem 1.5rem;gap:1.5rem;
+    transform:translateY(-110%);opacity:0;
+    transition:var(--transition);pointer-events:none
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:calc(var(--nav-h)+2rem) 1.5rem 4rem;
+  background:linear-gradient(180deg,var(--charcoal) 0%,#1E1E1E 50%,var(--light-bg) 100%);
+  color:var(--white);position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(196,69,54,.15) 0%,transparent 70%);
+  pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  font-weight:700;margin-bottom:.35em;line-height:1.08
+}
+.hero-tagline{
+  font-size:clamp(1rem,2vw,1.3rem);
+  font-weight:300;color:var(--cream);
+  margin-bottom:2.5rem;font-style:italic;font-family:var(--font-serif)
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.75rem;
+  padding:.9rem 2.5rem;
+  font-family:var(--font-sans);font-size:.85rem;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid var(--cream);color:var(--cream);
+  transition:var(--transition)
+}
+.btn:hover{background:var(--cream);color:var(--charcoal)}
+.btn-primary{background:var(--rust);border-color:var(--rust);color:var(--white)}
+.btn-primary:hover{background:#A32D1F;border-color:#A32D1F}
+
+/* ===== Home Featured ===== */
+.featured-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:-2rem;position:relative;z-index:2
+}
+.featured-card{
+  position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;
+  background:var(--gray-200)
+}
+.featured-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease
+}
+.featured-card:hover img{transform:scale(1.06)}
+.featured-card figcaption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.5rem 1rem 1rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.7));
+  color:var(--white);font-size:.9rem;font-weight:400;
+  font-family:var(--font-serif);font-style:italic
+}
+@media(max-width:768px){
+  .featured-grid{grid-template-columns:1fr;gap:1rem;margin-top:0}
+}
+
+/* ===== About ===== */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start
+}
+.about-photo{
+  aspect-ratio:3/4;background:var(--gray-200);overflow:hidden;
+  position:relative
+}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--gray-200),var(--cream));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:.9rem;color:var(--gray-400);font-style:italic
+}
+.about-text p{margin-bottom:1.25rem;font-size:1.05rem}
+.exh-list{margin-top:2rem}
+.exh-list h3{
+  font-family:var(--font-sans);
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:1rem;font-weight:500
+}
+.exh-item{
+  display:flex;gap:1rem;padding:.75rem 0;
+  border-bottom:1px solid var(--gray-100);
+  font-size:.95rem
+}
+.exh-year{font-weight:500;color:var(--rust);min-width:3rem}
+.exh-venue{color:var(--gray-600)}
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+}
+
+/* ===== Gallery ===== */
+.gallery-filters{
+  display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap
+}
+.filter-btn{
+  padding:.6rem 1.5rem;font-size:.8rem;letter-spacing:1px;
+  text-transform:uppercase;font-weight:500;
+  border:1px solid var(--gray-200);color:var(--gray-600);
+  transition:var(--transition);background:transparent
+}
+.filter-btn:hover{border-color:var(--charcoal);color:var(--charcoal)}
+.filter-btn.active{
+  background:var(--charcoal);border-color:var(--charcoal);color:var(--white)
+}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem
+}
+.gallery-item{
+  position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;
+  background:var(--gray-200);transition:var(--transition)
+}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease
+}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item:hover{box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(transparent 50%,rgba(43,43,43,.85));
+  opacity:0;transition:opacity var(--transition);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;padding:1.25rem;
+  color:var(--white);pointer-events:none
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay .art-title{
+  font-family:var(--font-serif);font-size:1rem;font-weight:600
+}
+.gallery-overlay .art-meta{
+  font-size:.75rem;color:var(--cream);margin-top:.25rem;font-weight:400
+}
+@media(max-width:768px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:.75rem}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+}
+
+/* ===== Lightbox ===== */
+.lightbox{
+  display:none;position:fixed;z-index:2000;inset:0;
+  background:rgba(0,0,0,.92);
+  align-items:center;justify-content:center;
+  padding:2rem;cursor:pointer
+}
+.lightbox.open{display:flex}
+.lightbox-content{
+  max-width:min(90vw,900px);max-height:85vh;position:relative;cursor:default
+}
+.lightbox-content img{
+  max-width:100%;max-height:75vh;object-fit:contain;
+  display:block;margin:0 auto
+}
+.lightbox-close{
+  position:absolute;top:-2.5rem;right:0;
+  color:var(--white);font-size:1.75rem;cursor:pointer;line-height:1;
+  transition:opacity var(--transition);opacity:.7;background:none;border:none
+}
+.lightbox-close:hover{opacity:1}
+.lightbox-details{
+  color:var(--white);text-align:center;padding-top:1.25rem
+}
+.lightbox-details .art-title{
+  font-family:var(--font-serif);font-size:1.25rem;margin-bottom:.25rem
+}
+.lightbox-details .art-meta{
+  font-size:.85rem;color:var(--cream);font-weight:400
+}
+.lightbox-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  color:var(--white);font-size:2rem;cursor:pointer;
+  padding:.5rem;transition:opacity var(--transition);opacity:.6;
+  background:none;border:none;line-height:1
+}
+.lightbox-nav:hover{opacity:1}
+.lightbox-prev{left:-3rem}
+.lightbox-next{right:-3rem}
+@media(max-width:768px){
+  .lightbox{padding:1rem}
+  .lightbox-nav{font-size:1.5rem}
+  .lightbox-prev{left:.5rem}
+  .lightbox-next{right:.5rem}
+  .lightbox-close{top:-2rem;right:.25rem}
+}
+
+/* ===== Events ===== */
+.events-toggle{
+  display:flex;gap:.5rem;margin-bottom:2.5rem
+}
+.event-btn{
+  padding:.6rem 1.5rem;font-size:.8rem;letter-spacing:1px;
+  text-transform:uppercase;font-weight:500;
+  border:1px solid var(--gray-200);color:var(--gray-600);
+  transition:var(--transition);background:transparent
+}
+.event-btn:hover{border-color:var(--charcoal);color:var(--charcoal)}
+.event-btn.active{
+  background:var(--charcoal);border-color:var(--charcoal);color:var(--white)
+}
+.event-list{display:flex;flex-direction:column;gap:0}
+.event-card{
+  display:grid;grid-template-columns:100px 1fr;
+  gap:1.5rem;padding:1.25rem 0;
+  border-bottom:1px solid var(--gray-100)
+}
+.event-card:last-child{border-bottom:none}
+.event-date{
+  font-family:var(--font-serif);
+  font-size:1.1rem;font-weight:600;color:var(--rust)
+}
+.event-details h3{
+  font-family:var(--font-sans);font-size:1rem;font-weight:500;
+  margin-bottom:.2rem
+}
+.event-details .event-venue{
+  font-size:.85rem;color:var(--gray-400);margin-bottom:.35rem
+}
+.event-details p{font-size:.9rem;color:var(--gray-600)}
+.event-hidden{display:none!important}
+@media(max-width:480px){
+  .event-card{grid-template-columns:1fr;gap:.25rem}
+  .event-date{font-size:1rem}
+}
+
+/* ===== Contact ===== */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem
+}
+.form-group{margin-bottom:1.25rem}
+.form-group label{
+  display:block;font-size:.75rem;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:500;color:var(--gray-400);
+  margin-bottom:.5rem
+}
+.form-group input,.form-group textarea{
+  width:100%;padding:.85rem 1rem;border:1px solid var(--gray-200);
+  background:var(--white);color:var(--charcoal);
+  transition:border-color var(--transition);outline:none;font-size:.95rem;
+  border-radius:0
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--rust)}
+.form-group textarea{min-height:140px;resize:vertical}
+.form-error{
+  font-size:.8rem;color:var(--rust);margin-top:.35rem;display:none
+}
+.form-success{
+  display:none;padding:1rem;background:rgba(196,69,54,.08);
+  border:1px solid var(--rust);color:var(--rust);
+  font-size:.9rem;margin-top:1rem
+}
+.submit-btn{
+  padding:.9rem 2.5rem;background:var(--rust);color:var(--white);
+  font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:500;border:none;transition:var(--transition);border-radius:0
+}
+.submit-btn:hover{background:#A32D1F}
+.contact-info{padding-top:0}
+.contact-info h3{
+  font-family:var(--font-sans);font-size:.75rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gray-400);margin-bottom:.75rem;font-weight:500
+}
+.contact-info p{font-size:1.05rem;margin-bottom:1.5rem}
+.social-links{display:flex;gap:1rem}
+.social-link{
+  display:inline-block;padding:.6rem 1.25rem;border:1px solid var(--gray-200);
+  font-size:.8rem;letter-spacing:1px;text-transform:uppercase;
+  font-weight:500;color:var(--gray-600);
+  transition:var(--transition)
+}
+.social-link:hover{border-color:var(--charcoal);color:var(--charcoal);background:var(--white)}
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--charcoal);color:var(--gray-400);
+  padding:3rem 1.5rem;text-align:center;font-size:.85rem
+}
+footer .footer-inner{max-width:var(--max-w);margin:0 auto}
+footer .nav-logo{
+  color:var(--cream);margin-bottom:.5rem;display:inline-block
+}
+footer .footer-tagline{
+  font-family:var(--font-serif);font-size:.95rem;font-style:italic;
+  color:var(--gray-400);margin-bottom:1.5rem
+}
+footer .footer-line{color:var(--gray-600)}
+footer a{color:var(--cream);transition:color var(--transition)}
+footer a:hover{color:var(--white)}
+
+/* ===== Utility ===== */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);border:0
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <nav>
+    <a href="#home" class="nav-logo">Frank Lee</a>
+    <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== Home / Hero ===== -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Frank Lee<br><span style="font-weight:300;font-style:italic;font-size:.6em;opacity:.8;display:block;margin-top:-.15em">Visual Artist</span></h1>
+    <p class="hero-tagline">&ldquo;Art that speaks &mdash; visual stories in color and form&rdquo;</p>
+    <a href="#gallery" class="btn">Explore the Gallery</a>
+  </div>
+</section>
+
+<!-- ===== Featured Works (Home) ===== -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <div class="featured-grid">
+      <figure class="featured-card">
+        <img src="https://picsum.photos/seed/echoes/800/600" alt="Echoes of Silence" loading="lazy">
+        <figcaption>&ldquo;Echoes of Silence&rdquo; &mdash; 2024</figcaption>
+      </figure>
+      <figure class="featured-card">
+        <img src="https://picsum.photos/seed/vermilion/800/600" alt="Vermilion Drift" loading="lazy">
+        <figcaption>&ldquo;Vermilion Drift&rdquo; &mdash; 2024</figcaption>
+      </figure>
+      <figure class="featured-card">
+        <img src="https://picsum.photos/seed/palimpsest/800/600" alt="Palimpsest" loading="lazy">
+        <figcaption>&ldquo;Palimpsest&rdquo; &mdash; 2023</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-photo">
+        <div class="about-photo-placeholder">[Artist Photo]</div>
+      </div>
+      <div class="about-text">
+        <h2>About Frank Lee</h2>
+        <p>Frank Lee is a contemporary visual artist working across painting, drawing, and mixed media. His work explores the interplay of color, texture, and emotion &mdash; creating pieces that resonate with quiet intensity.</p>
+        <p>Born and raised in New York City, Frank draws inspiration from the urban landscape, its rhythms, and the unexpected beauty found in overlooked spaces. His practice blends traditional techniques with experimental approaches, resulting in a body of work that is both grounded and transcendent.</p>
+        <p>Frank&rsquo;s pieces have been described as meditative &mdash; inviting the viewer to pause, look closer, and discover new layers with each encounter. He continues to live and work in Brooklyn, where he maintains a studio in Gowanus.</p>
+
+        <div class="exh-list">
+          <h3>Exhibition History</h3>
+          <div class="exh-item"><span class="exh-year">2025</span><span class="exh-venue">Solo &mdash; &ldquo;Quiet Tides,&rdquo; Martos Gallery, New York</span></div>
+          <div class="exh-item"><span class="exh-year">2024</span><span class="exh-venue">&ldquo;Material Language,&rdquo; The Drawing Center, New York</span></div>
+          <div class="exh-item"><span class="exh-year">2023</span><span class="exh-venue">&ldquo;Depth of Field,&rdquo; Gallery 456, New York</span></div>
+          <div class="exh-item"><span class="exh-year">2021</span><span class="exh-venue">&ldquo;Emerging Voices,&rdquo; Bronx Museum of the Arts, New York</span></div>
+          <div class="exh-item"><span class="exh-year">2019</span><span class="exh-venue">&ldquo;New York / New Work,&rdquo; Artspace, New Haven</span></div>
+          <div class="exh-item"><span class="exh-year">2016</span><span class="exh-venue">Solo &mdash; &ldquo;First Light,&rdquo; The Studio B, Brooklyn</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section id="gallery" class="section">
+  <div class="section-inner">
+    <p class="section-label">Portfolio</p>
+    <h2>Gallery</h2>
+    <div class="gallery-filters" id="galleryFilters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="paintings">Paintings</button>
+      <button class="filter-btn" data-filter="drawings">Drawings</button>
+      <button class="filter-btn" data-filter="mixed-media">Mixed Media</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+    <div class="lightbox-details">
+      <div class="art-title" id="lightboxTitle"></div>
+      <div class="art-meta" id="lightboxMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Events ===== -->
+<section id="events" class="section">
+  <div class="section-inner">
+    <p class="section-label">Calendar</p>
+    <h2>Events &amp; Exhibitions</h2>
+    <div class="events-toggle" id="eventsToggle">
+      <button class="event-btn active" data-view="upcoming">Upcoming</button>
+      <button class="event-btn" data-view="past">Past Exhibitions</button>
+    </div>
+    <div id="eventsContainer"></div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <p class="section-label">Connect</p>
+    <h2>Get in Touch</h2>
+    <div class="contact-grid">
+      <div>
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="formName">Name</label>
+            <input type="text" id="formName" name="name" required placeholder="Your name">
+            <div class="form-error" id="nameError">Please enter your name.</div>
+          </div>
+          <div class="form-group">
+            <label for="formEmail">Email</label>
+            <input type="email" id="formEmail" name="email" required placeholder="your@email.com">
+            <div class="form-error" id="emailError">Please enter a valid email address.</div>
+          </div>
+          <div class="form-group">
+            <label for="formMessage">Message</label>
+            <textarea id="formMessage" name="message" required placeholder="Tell me about your project or inquiry..."></textarea>
+            <div class="form-error" id="msgError">Please enter a message.</div>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+          <div class="form-success" id="formSuccess">Thank you! Your message has been sent.</div>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Contact Info</h3>
+        <p><a href="mailto:frank@example.com">frank@example.com</a></p>
+        <p>Brooklyn, New York</p>
+        <h3>Follow</h3>
+        <div class="social-links">
+          <a href="https://instagram.com/frankleeart" target="_blank" rel="noopener" class="social-link">Instagram</a>
+          <a href="https://artsy.net/artist/frank-lee" target="_blank" rel="noopener" class="social-link">Artsy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="nav-logo">Frank Lee</div>
+    <p class="footer-tagline">Art that speaks &mdash; visual stories in color and form</p>
+    <p class="footer-line">&copy; 2026 Frank Lee. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== Gallery Data ===== */
+const artworks = [
+  { title:'Echoes of Silence', year:2024, medium:'Oil on canvas', dimensions:'48&times;36 in', category:'paintings', img:'https://picsum.photos/seed/echoes/900/675' },
+  { title:'Vermilion Drift', year:2024, medium:'Acrylic on linen', dimensions:'40&times;30 in', category:'paintings', img:'https://picsum.photos/seed/vermilion/900/675' },
+  { title:'Gilded Stillness', year:2023, medium:'Oil on canvas', dimensions:'36&times;36 in', category:'paintings', img:'https://picsum.photos/seed/gilded/900/675' },
+  { title:'The Long Blue', year:2023, medium:'Acrylic on panel', dimensions:'30&times;40 in', category:'paintings', img:'https://picsum.photos/seed/longblue/900/675' },
+  { title:'Gesture Study I', year:2024, medium:'Charcoal on paper', dimensions:'24&times;18 in', category:'drawings', img:'https://picsum.photos/seed/gesture1/900/675' },
+  { title:'Gesture Study II', year:2024, medium:'Graphite on paper', dimensions:'24&times;18 in', category:'drawings', img:'https://picsum.photos/seed/gesture2/900/675' },
+  { title:'Contour / Counter', year:2023, medium:'Ink on vellum', dimensions:'30&times;22 in', category:'drawings', img:'https://picsum.photos/seed/contour/900/675' },
+  { title:'Night Bloom', year:2022, medium:'Pastel on paper', dimensions:'26&times;20 in', category:'drawings', img:'https://picsum.photos/seed/nightbloom/900/675' },
+  { title:'Palimpsest', year:2023, medium:'Mixed media on panel', dimensions:'48&times;48 in', category:'mixed-media', img:'https://picsum.photos/seed/palimpsest/900/675' },
+  { title:'Frayed Edges', year:2024, medium:'Collage, oil, and wax on canvas', dimensions:'36&times;36 in', category:'mixed-media', img:'https://picsum.photos/seed/frayed/900/675' },
+  { title:'Strata', year:2023, medium:'Acrylic, sand, and pigment on panel', dimensions:'40&times;30 in', category:'mixed-media', img:'https://picsum.photos/seed/strata/900/675' },
+  { title:'Layered Light', year:2024, medium:'Oil, resin, and gold leaf on panel', dimensions:'24&times;24 in', category:'mixed-media', img:'https://picsum.photos/seed/layeredlight/900/675' }
+];
+
+/* ===== Events Data ===== */
+const upcomingEvents = [
+  { date:'Aug 15 &ndash; Sep 30, 2026', title:'Summer Group Show', venue:'Kravets Wehby Gallery, New York', desc:'A curated selection of contemporary works exploring light and atmosphere.' },
+  { date:'Oct 10 &ndash; Nov 20, 2026', title:'Solo Exhibition &mdash; &ldquo;Still Point&rdquo;', venue:'Storefront Ten Eyck, Brooklyn', desc:'New paintings and mixed-media works examining stillness in the urban landscape.' },
+  { date:'Jan 8 &ndash; Feb 28, 2027', title:'&ldquo;Paper, Surface, Mark&rdquo;', venue:'Drawing Center, New York', desc:'A survey of works on paper featuring emerging and established artists.' }
+];
+
+const pastEvents = [
+  { year:2025, venue:'Martos Gallery, New York', title:'Solo &mdash; &ldquo;Quiet Tides&rdquo;' },
+  { year:2024, venue:'The Drawing Center, New York', title:'&ldquo;Material Language&rdquo;' },
+  { year:2023, venue:'Gallery 456, New York', title:'&ldquo;Depth of Field&rdquo;' },
+  { year:2021, venue:'Bronx Museum of the Arts, New York', title:'&ldquo;Emerging Voices&rdquo;' },
+  { year:2019, venue:'Artspace, New Haven', title:'&ldquo;New York / New Work&rdquo;' }
+];
+
+/* ===== Render Gallery ===== */
+const galleryGrid = document.getElementById('galleryGrid');
+
+function renderGallery(filter){
+  const filtered = filter === 'all'
+    ? artworks
+    : artworks.filter(a => a.category === filter);
+  galleryGrid.innerHTML = filtered.map((a, i) =>
+    '<div class="gallery-item" data-index="' + i + '" data-category="' + a.category + '">' +
+      '<img src="' + a.img + '" alt="' + a.title + '" loading="lazy">' +
+      '<div class="gallery-overlay">' +
+        '<span class="art-title">' + a.title + '</span>' +
+        '<span class="art-meta">' + a.year + ' &middot; ' + a.medium + '</span>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+// Store full artwork data for lightbox lookup
+let galleryItems = [];
+
+function initGallery(){
+  renderGallery('all');
+  galleryItems = document.querySelectorAll('.gallery-item');
+  attachGalleryClicks();
+}
+
+function attachGalleryClicks(){
+  galleryItems = document.querySelectorAll('.gallery-item');
+  galleryItems.forEach(el => {
+    el.addEventListener('click', function(){
+      const idx = parseInt(this.dataset.index);
+      openLightbox(idx);
+    });
+  });
+}
+
+/* ===== Gallery Filters ===== */
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    renderGallery(filter);
+    attachGalleryClicks();
+  });
+});
+
+/* ===== Lightbox ===== */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxMeta = document.getElementById('lightboxMeta');
+let currentIdx = 0;
+
+function getCurrentArtworks(){
+  const activeFilter = document.querySelector('.filter-btn.active');
+  const filter = activeFilter ? activeFilter.dataset.filter : 'all';
+  return filter === 'all' ? artworks : artworks.filter(a => a.category === filter);
+}
+
+function openLightbox(idx){
+  const items = getCurrentArtworks();
+  currentIdx = Math.min(idx, items.length - 1);
+  const a = items[currentIdx];
+  lightboxImg.src = a.img;
+  lightboxImg.alt = a.title;
+  lightboxTitle.textContent = a.title;
+  lightboxMeta.textContent = a.year + ' \u00b7 ' + a.medium + ' \u00b7 ' + a.dimensions;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(dir){
+  const items = getCurrentArtworks();
+  currentIdx = (currentIdx + dir + items.length) % items.length;
+  const a = items[currentIdx];
+  lightboxImg.src = a.img;
+  lightboxImg.alt = a.title;
+  lightboxTitle.textContent = a.title;
+  lightboxMeta.textContent = a.year + ' \u00b7 ' + a.medium + ' \u00b7 ' + a.dimensions;
+}
+
+document.getElementById('lightboxClose').addEventListener('click', function(e){
+  e.stopPropagation();
+  closeLightbox();
+});
+
+document.getElementById('lightboxPrev').addEventListener('click', function(e){
+  e.stopPropagation();
+  navigateLightbox(-1);
+});
+
+document.getElementById('lightboxNext').addEventListener('click', function(e){
+  e.stopPropagation();
+  navigateLightbox(1);
+});
+
+lightbox.addEventListener('click', function(e){
+  if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', function(e){
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowLeft') navigateLightbox(-1);
+  if(e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+/* ===== Render Events ===== */
+const eventsContainer = document.getElementById('eventsContainer');
+let currentView = 'upcoming';
+
+function renderEvents(view){
+  currentView = view;
+  if(view === 'upcoming'){
+    eventsContainer.innerHTML = '<div class="event-list">' +
+      upcomingEvents.map(e =>
+        '<div class="event-card">' +
+          '<div class="event-date">' + e.date + '</div>' +
+          '<div class="event-details">' +
+            '<h3>' + e.title + '</h3>' +
+            '<div class="event-venue">' + e.venue + '</div>' +
+            '<p>' + e.desc + '</p>' +
+          '</div>' +
+        '</div>'
+      ).join('') +
+    '</div>';
+  } else {
+    eventsContainer.innerHTML = '<div class="event-list">' +
+      pastEvents.map(e =>
+        '<div class="event-card">' +
+          '<div class="event-date">' + e.year + '</div>' +
+          '<div class="event-details">' +
+            '<h3>' + e.title + '</h3>' +
+            '<div class="event-venue">' + e.venue + '</div>' +
+          '</div>' +
+        '</div>'
+      ).join('') +
+    '</div>';
+  }
+}
+
+/* ===== Events Toggle ===== */
+document.querySelectorAll('.event-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.event-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderEvents(this.dataset.view);
+  });
+});
+
+/* ===== Contact Form ===== */
+const contactForm = document.getElementById('contactForm');
+const nameError = document.getElementById('nameError');
+const emailError = document.getElementById('emailError');
+const msgError = document.getElementById('msgError');
+const formSuccess = document.getElementById('formSuccess');
+
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  let valid = true;
+
+  nameError.style.display = 'none';
+  emailError.style.display = 'none';
+  msgError.style.display = 'none';
+  formSuccess.style.display = 'none';
+
+  const name = document.getElementById('formName').value.trim();
+  const email = document.getElementById('formEmail').value.trim();
+  const message = document.getElementById('formMessage').value.trim();
+
+  if(!name){
+    nameError.style.display = 'block';
+    valid = false;
+  }
+
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    emailError.style.display = 'block';
+    valid = false;
+  }
+
+  if(!message){
+    msgError.style.display = 'block';
+    valid = false;
+  }
+
+  if(valid){
+    formSuccess.style.display = 'block';
+    contactForm.reset();
+  }
+});
+
+/* ===== Mobile Nav ===== */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', function(){
+  this.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', function(){
+    navToggle.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ===== Init ===== */
+initGallery();
+renderEvents('upcoming');
+
+})();
+</script>
+</body>
+</html>
